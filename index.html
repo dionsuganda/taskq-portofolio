@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskQ – Kanban Task Board · Portfolio</title>
+  <meta name="description" content="TaskQ is an offline-first Kanban board built with Angular 19 and strict TypeScript. Drag & drop, custom statuses, PDF/Excel import and export, mobile-first UX.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c66e4'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ETQ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar container">
+    <p class="eyebrow">Portfolio project preview</p>
+    <span class="pill"><span class="pill__dot" aria-hidden="true"></span>Demo project with sample data</span>
+  </header>
+
+  <main id="main">
+    <!-- ============ INTRO ============ -->
+    <section class="intro container">
+      <h1>TaskQ – Offline-first Kanban Task Board</h1>
+      <p class="stack-line">
+        <strong class="ts-word">TypeScript 5.7 (strict)</strong> · Angular 19 · Signals · Angular CDK · jsPDF · ExcelJS · pdf.js
+      </p>
+    </section>
+
+    <nav class="subnav container" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#stack">Tech stack</a>
+      <a href="#typescript">TypeScript</a>
+      <a href="#ux">UI / UX</a>
+      <a href="#responsive">Responsive</a>
+      <a href="#engineering">Engineering</a>
+    </nav>
+
+    <!-- ============ OVERVIEW (hero + sidebar) ============ -->
+    <div id="overview" class="layout container">
+      <div class="layout__main">
+        <figure class="hero">
+          <div class="hero__head">
+            <div class="hero__brand">
+              <span class="logo" aria-hidden="true">TQ</span>
+              <span>TaskQ</span>
+            </div>
+            <span class="ts-badge"><span aria-hidden="true">TS</span> 100% TypeScript</span>
+          </div>
+          <p class="hero__sub">Kanban board · Front-end architecture · No backend required</p>
+
+          <div class="diagram" role="img" aria-label="Architecture: Angular components read typed signals from TaskStore, which persists to localStorage. Import and export libraries are lazy-loaded and return validated TaskDraft objects to the store.">
+            <div class="node node--ui">
+              <strong>Angular 19 UI</strong>
+              <span>Standalone · OnPush · CDK</span>
+            </div>
+            <div class="edge edge--a"><span>signals</span></div>
+            <div class="node node--core">
+              <strong>TaskStore</strong>
+              <span>Typed Signals · one commit()</span>
+            </div>
+            <div class="edge edge--b"><span>persist · sync</span></div>
+            <div class="node node--db">
+              <strong>localStorage</strong>
+              <span>Re-validated on load</span>
+            </div>
+            <div class="vedges">
+              <div class="vedge vedge--down"><span>lazy import()</span></div>
+              <div class="vedge vedge--up"><span>TaskDraft[]</span></div>
+            </div>
+            <div class="node node--files">
+              <strong>File engine</strong>
+              <span>jsPDF · ExcelJS · pdf.js</span>
+            </div>
+          </div>
+
+          <figcaption class="hero__foot">
+            Strict mode · 0 <code>any</code> · ~100 kB first load · PDF &amp; Excel round-trip · Mobile-first
+          </figcaption>
+        </figure>
+
+        <ul class="gallery" aria-label="Screenshots">
+          <li>
+            <button class="thumb" type="button" data-shot="01-board-overview">
+              <img src="assets/screenshots/01-board-overview.png" alt="Kanban board with four columns of task cards" loading="lazy">
+            </button>
+            <p>2 · Kanban board</p>
+          </li>
+          <li>
+            <button class="thumb" type="button" data-shot="10-import-preview">
+              <img src="assets/screenshots/10-import-preview.png" alt="Import preview dialog with append or replace options" loading="lazy">
+            </button>
+            <p>3 · Import preview</p>
+          </li>
+          <li>
+            <button class="thumb" type="button" data-shot="15-manage-statuses">
+              <img src="assets/screenshots/15-manage-statuses.png" alt="Status manager dialog to add, rename and reorder columns" loading="lazy">
+            </button>
+            <p>4 · Custom statuses</p>
+          </li>
+          <li>
+            <button class="thumb" type="button" data-shot="17-search-filters">
+              <img src="assets/screenshots/17-search-filters.png" alt="Search and filter panel above the board" loading="lazy">
+            </button>
+            <p>5 · Search &amp; filters</p>
+          </li>
+          <li>
+            <button class="thumb" type="button" data-shot="07-export-pdf">
+              <img src="assets/screenshots/07-export-pdf.png" alt="Generated PDF report of the board" loading="lazy">
+            </button>
+            <p>6 · PDF export</p>
+          </li>
+          <li>
+            <button class="thumb thumb--more" type="button" data-shot="12-mobile-board">
+              <img src="assets/screenshots/12-mobile-board.png" alt="" loading="lazy">
+              <span class="thumb__overlay"><strong>+13</strong> more screens</span>
+            </button>
+            <p>7 · Mobile &amp; more</p>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar__block">
+          <h2 class="label">My role</h2>
+          <p class="role">Front-End Developer &amp; UI/UX</p>
+        </div>
+
+        <div class="sidebar__block">
+          <h2 class="label">Project description</h2>
+          <p>
+            A Trello / Jira-style task board that runs <strong>entirely in the browser</strong>. State, persistence
+            and the PDF / Excel import-export engine are all client-side. I designed the UX and built the whole
+            front end in <strong>strict TypeScript</strong>.
+          </p>
+          <ul class="checks">
+            <li>Drag &amp; drop Kanban with user-defined columns (1–12 statuses)</li>
+            <li>Typed Signals store, saved to <code>localStorage</code> and synced across tabs</li>
+            <li>PDF &amp; Excel export, fillable templates and lossless re-import</li>
+            <li>Search &amp; filters that never modify the stored data</li>
+            <li>Mobile-first: bottom tab bar, bottom sheets, long-press drag</li>
+          </ul>
+        </div>
+
+        <div class="sidebar__block">
+          <h2 class="label">Skills</h2>
+          <ul class="chips">
+            <li class="chip chip--ts">TypeScript</li>
+            <li class="chip">Angular 19</li>
+            <li class="chip">Signals</li>
+            <li class="chip">Reactive Forms</li>
+            <li class="chip">Angular CDK</li>
+            <li class="chip">SCSS</li>
+            <li class="chip">jsPDF</li>
+            <li class="chip">ExcelJS</li>
+            <li class="chip">pdf.js</li>
+            <li class="chip">Accessibility</li>
+            <li class="chip">Responsive UI</li>
+          </ul>
+        </div>
+
+        <div class="sidebar__block">
+          <h2 class="label">Project links</h2>
+          <!-- Replace the live demo URL with your deployed address (e.g. GitHub Pages / Netlify). -->
+          <a class="btn btn--primary" href="https://taskq.dionsuganda.id/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="https://github.com/dionsuganda" target="_blank" rel="noopener noreferrer">Source code on GitHub <span aria-hidden="true">↗</span></a>
+          <p class="note">No login needed · a sample board loads on first visit</p>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Type</dt><dd>Single-page app</dd></div>
+          <div><dt>Backend</dt><dd>None (browser only)</dd></div>
+          <div><dt>Devices</dt><dd>Desktop · tablet · phone</dd></div>
+          <div><dt>Build</dt><dd>Angular CLI (esbuild)</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats container" aria-label="Key numbers">
+      <div class="stat reveal"><strong>~100 kB</strong><span>initial transfer – heavy libraries load on demand</span></div>
+      <div class="stat stat--ts reveal"><strong>strict</strong><span>TypeScript + <code>strictTemplates</code> in every template</span></div>
+      <div class="stat reveal"><strong>0</strong><span>uses of <code>any</code> across 15 TypeScript modules</span></div>
+      <div class="stat reveal"><strong>0</strong><span>servers – data stays in the user's browser</span></div>
+      <div class="stat reveal"><strong>3</strong><span>tailored layouts: phone, tablet and desktop</span></div>
+    </section>
+
+    <!-- ============ TECH STACK ============ -->
+    <section id="stack" class="section container">
+      <header class="section__head reveal">
+        <p class="eyebrow">Tech stack</p>
+        <h2>Modern Angular, typed end to end</h2>
+        <p class="lead">Every library was picked for a concrete job, and the heavy ones are only downloaded when the user actually needs them.</p>
+      </header>
+
+      <div class="stack-grid">
+        <article class="stack-card reveal">
+          <h3><span class="ico ico--ts" aria-hidden="true">TS</span>Language &amp; framework</h3>
+          <ul>
+            <li><strong>TypeScript 5.7</strong><span>Strict mode, literal unions, type guards and typed APIs for the whole domain</span></li>
+            <li><strong>Angular 19</strong><span>Standalone components, <code>@if</code> / <code>@for</code> / <code>@let</code>, <code>OnPush</code> everywhere</span></li>
+            <li><strong>Signals</strong><span><code>signal()</code>, <code>computed()</code>, <code>input()</code> and <code>output()</code> instead of manual subscriptions</span></li>
+            <li><strong>Reactive Forms</strong><span>Typed, non-nullable form groups with validation</span></li>
+          </ul>
+        </article>
+
+        <article class="stack-card reveal">
+          <h3><span class="ico ico--ui" aria-hidden="true">UI</span>Interface</h3>
+          <ul>
+            <li><strong>Angular CDK</strong><span>Drag &amp; drop between and within columns, touch long-press</span></li>
+            <li><strong>SCSS + CSS variables</strong><span>Design tokens for status, priority and avatar colours</span></li>
+            <li><strong>Native <code>&lt;dialog&gt;</code></strong><span>Focus trapping and <kbd>Esc</kbd> to close, for free</span></li>
+            <li><strong>Container queries</strong><span>Cards adapt to their column width, not the viewport</span></li>
+          </ul>
+        </article>
+
+        <article class="stack-card reveal">
+          <h3><span class="ico ico--file" aria-hidden="true">{ }</span>Files</h3>
+          <ul>
+            <li><strong>jsPDF + autotable</strong><span>Landscape A4 report with summary and page numbers</span></li>
+            <li><strong>jsPDF AcroForm</strong><span>Fillable PDF template for bulk entry</span></li>
+            <li><strong>pdf.js</strong><span>Reads PDFs in a Web Worker, eval disabled</span></li>
+            <li><strong>ExcelJS</strong><span>Styled <code>.xlsx</code> with dropdown validation, plus import</span></li>
+          </ul>
+        </article>
+
+        <article class="stack-card reveal">
+          <h3><span class="ico ico--data" aria-hidden="true">DB</span>Data &amp; delivery</h3>
+          <ul>
+            <li><strong>localStorage</strong><span>Offline-first persistence, re-validated on every load</span></li>
+            <li><strong><code>storage</code> event</strong><span>Keeps several open tabs in sync</span></li>
+            <li><strong>Dynamic <code>import()</code></strong><span>&gt;1.5 MB of file libraries kept out of the first load</span></li>
+            <li><strong>Static hosting</strong><span>Build output runs on any static server</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TYPESCRIPT ============ -->
+    <section id="typescript" class="ts-section">
+      <div class="container">
+        <header class="section__head section__head--dark reveal">
+          <p class="eyebrow eyebrow--light"><span class="ts-mark" aria-hidden="true">TS</span> TypeScript spotlight</p>
+          <h2>The compiler is part of the QA team</h2>
+          <p class="lead">TaskQ treats types as the design of the app: the domain model, the state, the forms and every untrusted file all go through the type system before they reach the screen.</p>
+        </header>
+
+        <div class="ts-grid">
+          <ul class="ts-points reveal">
+            <li>
+              <h3>Strict by default</h3>
+              <p><code>strict</code>, <code>noImplicitReturns</code>, <code>noPropertyAccessFromIndexSignature</code> and Angular's <code>strictTemplates</code>, so HTML templates are type-checked too.</p>
+            </li>
+            <li>
+              <h3>One source for values and types</h3>
+              <p>Priorities are declared once <code>as const</code>; the <code>TaskPriority</code> union is derived from that array, so the dropdown and the type can't drift apart.</p>
+            </li>
+            <li>
+              <h3><code>unknown</code> at the boundary</h3>
+              <p>Excel cells, PDF fields and <code>localStorage</code> are typed as <code>unknown</code> and narrowed with parsers and type guards, never cast.</p>
+            </li>
+            <li>
+              <h3>Typed reactivity</h3>
+              <p><code>signal&lt;BoardState&gt;</code>, <code>computed&lt;BoardColumn[]&gt;</code>, <code>input.required&lt;Task&gt;()</code> and <code>output&lt;TaskDraft&gt;()</code> give every component a typed contract.</p>
+            </li>
+          </ul>
+
+          <div class="code-panel reveal">
+            <div class="code-tabs" role="tablist" aria-label="Code samples">
+              <button role="tab" id="tab-model" aria-controls="panel-model" aria-selected="true" type="button">task.model.ts</button>
+              <button role="tab" id="tab-store" aria-controls="panel-store" aria-selected="false" tabindex="-1" type="button">task-store.service.ts</button>
+              <button role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" tabindex="-1" type="button">task-dialog.component.ts</button>
+              <button role="tab" id="tab-utils" aria-controls="panel-utils" aria-selected="false" tabindex="-1" type="button">task.utils.ts</button>
+              <button role="tab" id="tab-filter" aria-controls="panel-filter" aria-selected="false" tabindex="-1" type="button">task-filter.service.ts</button>
+            </div>
+
+            <div class="code-body">
+              <div role="tabpanel" id="panel-model" aria-labelledby="tab-model" tabindex="0">
+                <p class="code-note">Domain model – values and types from one declaration</p>
+<pre><code class="ts">export const TASK_PRIORITIES = ['Low', 'Medium', 'High', 'Critical'] as const;
+export type TaskPriority = (typeof TASK_PRIORITIES)[number];
+// → 'Low' | 'Medium' | 'High' | 'Critical'
+
+export interface Task {
+  id: string;
+  key: string;                 // e.g. "TQ-12"
+  title: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  assignees: string[];
+  category: string;
+  dueDate: string | null;      // ISO yyyy-mm-dd
+  order: number;
+}
+
+export interface ImportResult {
+  source: 'Excel' | 'PDF export' | 'PDF template';
+  tasks: TaskDraft[];
+  newStatuses: string[];
+  warnings: string[];
+}</code></pre>
+              </div>
+
+              <div role="tabpanel" id="panel-store" aria-labelledby="tab-store" tabindex="0" hidden>
+                <p class="code-note">State – one immutable signal, everything else is derived</p>
+<pre><code class="ts">@Injectable({ providedIn: 'root' })
+export class TaskStore {
+  private readonly state = signal&lt;BoardState&gt;(this.load());
+
+  readonly tasks = computed(() =&gt; this.state().tasks);
+  readonly statuses = computed(() =&gt; this.state().statuses);
+
+  readonly columns = computed&lt;BoardColumn[]&gt;(() =&gt; {
+    const tasks = this.tasks();
+    return this.statuses().map(({ name, color, finished }) =&gt; ({
+      status: name,
+      color,
+      finished,
+      tasks: tasks
+        .filter((t) =&gt; t.status === name)
+        .sort((a, b) =&gt; a.order - b.order),
+    }));
+  });
+}</code></pre>
+              </div>
+
+              <div role="tabpanel" id="panel-form" aria-labelledby="tab-form" tabindex="0" hidden>
+                <p class="code-note">Components – typed inputs, outputs and non-nullable forms</p>
+<pre><code class="ts">export class TaskDialogComponent {
+  readonly task = input&lt;Task | null&gt;(null);
+  readonly statuses = input.required&lt;readonly TaskStatus[]&gt;();
+  readonly save = output&lt;TaskDraft&gt;();
+
+  readonly form = inject(FormBuilder).nonNullable.group({
+    title: ['', [Validators.required, Validators.maxLength(FIELD_LIMITS.title)]],
+    status: ['' as TaskStatus, Validators.required],
+    priority: ['Medium' as TaskDraft['priority'], Validators.required],
+    assignees: [[] as string[]],
+    category: ['', Validators.maxLength(FIELD_LIMITS.category)],
+    dueDate: [''],
+  });
+}</code></pre>
+              </div>
+
+              <div role="tabpanel" id="panel-utils" aria-labelledby="tab-utils" tabindex="0" hidden>
+                <p class="code-note">Untrusted input – <code>unknown</code> in, validated types out</p>
+<pre><code class="ts">export function parsePriority(value: unknown): TaskPriority | null {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const key = compact(value);
+  return TASK_PRIORITIES.find((p) =&gt; compact(p) === key) ?? null;
+}
+
+export const isStatusColor = (value: unknown): value is string =&gt;
+  STATUS_COLORS.some((c) =&gt; c.value === value);
+
+export function toDraft(
+  raw: Record&lt;string, unknown&gt;,
+  label: string,
+  statuses: readonly TaskStatus[],
+): { draft: TaskDraft | null; warnings: string[] } {
+  // trims, length-limits, maps aliases, validates dates…
+}</code></pre>
+              </div>
+
+              <div role="tabpanel" id="panel-filter" aria-labelledby="tab-filter" tabindex="0" hidden>
+                <p class="code-note">Filters – a string-literal union makes every case explicit</p>
+<pre><code class="ts">export type DueFilter = 'any' | 'overdue' | 'today' | 'week' | 'none';
+
+readonly due = signal&lt;DueFilter&gt;('any');
+
+readonly columns = computed&lt;FilteredColumn[]&gt;(() =&gt; {
+  const matches = this.matcher();
+  return this.store.columns().map((c) =&gt; ({
+    ...c,
+    total: c.tasks.length,
+    tasks: c.tasks.filter((t) =&gt; matches(t, c.finished)),
+  }));
+});
+
+switch (due) {
+  case 'overdue': return !!d &amp;&amp; !finished &amp;&amp; d &lt; today;
+  case 'today':   return d === today;
+  case 'week':    return !!d &amp;&amp; d &gt;= today &amp;&amp; d &lt;= weekEnd;
+  case 'none':    return !d;
+  default:        return true;
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ts-flags reveal" aria-label="Compiler options">
+          <span>"strict": true</span>
+          <span>"strictTemplates": true</span>
+          <span>"noImplicitReturns": true</span>
+          <span>"noImplicitOverride": true</span>
+          <span>"noPropertyAccessFromIndexSignature": true</span>
+          <span>"noFallthroughCasesInSwitch": true</span>
+          <span>"strictInputAccessModifiers": true</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UI / UX ============ -->
+    <section id="ux" class="section container">
+      <header class="section__head reveal">
+        <p class="eyebrow">UI / UX highlights</p>
+        <h2>Designed to feel obvious</h2>
+        <p class="lead">Familiar Kanban patterns, with extra care for feedback, safety and small screens.</p>
+      </header>
+
+      <article class="feature reveal">
+        <button class="feature__media shot" type="button" data-shot="01-board-overview">
+          <img src="assets/screenshots/01-board-overview.png" alt="Board with colour-coded priority stripes, category tags and avatars" loading="lazy">
+        </button>
+        <div class="feature__text">
+          <span class="feature__num">01</span>
+          <h3>Dense cards that still read at a glance</h3>
+          <p>Each card carries a lot of information without feeling crowded, thanks to a consistent visual language.</p>
+          <ul class="checks">
+            <li>Priority shown twice: a coloured stripe and a badge</li>
+            <li>Overdue dates turn red, unless the column is marked <em>finished</em></li>
+            <li>Stable avatar colour per person (≥ 4.5:1 contrast), collapsing to <strong>+N</strong></li>
+            <li>Live task count on every column header</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature feature--flip reveal">
+        <button class="feature__media shot" type="button" data-shot="03-form-validation">
+          <img src="assets/screenshots/03-form-validation.png" alt="Task form showing a required-field validation message" loading="lazy">
+        </button>
+        <div class="feature__text">
+          <span class="feature__num">02</span>
+          <h3>Forms that explain themselves</h3>
+          <p>Every input has a visible label above it and errors appear right where they happen.</p>
+          <ul class="checks">
+            <li>Tag-style assignee input: <kbd>Enter</kbd>, comma or paste a list</li>
+            <li>Autocomplete for people and categories already on the board</li>
+            <li>Case-insensitive de-duplication, so <em>frontend</em> becomes <em>Frontend</em></li>
+            <li>A name typed but not yet added is still saved – nothing gets lost</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <button class="feature__media shot" type="button" data-shot="10-import-preview">
+          <img src="assets/screenshots/10-import-preview.png" alt="Import preview listing tasks with an append or replace choice" loading="lazy">
+        </button>
+        <div class="feature__text">
+          <span class="feature__num">03</span>
+          <h3>Nothing changes until you confirm</h3>
+          <p>Imports are previewed first, so users stay in control of their data.</p>
+          <ul class="checks">
+            <li>Shows source type, task count and per-row warnings</li>
+            <li>New statuses in the file are listed before they become columns</li>
+            <li>Clear choice between <strong>Append</strong> and <strong>Replace</strong></li>
+            <li>Destructive actions use a red button and a confirmation step</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature feature--flip reveal">
+        <button class="feature__media shot" type="button" data-shot="17-search-filters">
+          <img src="assets/screenshots/17-search-filters.png" alt="Search and filter panel with live task counts per column" loading="lazy">
+        </button>
+        <div class="feature__text">
+          <span class="feature__num">04</span>
+          <h3>Filters that never hide the truth</h3>
+          <p>Filtering only changes the view, and the UI always tells you what is hidden.</p>
+          <ul class="checks">
+            <li><em>Showing X of Y tasks</em> and <em>visible / total</em> counts per column</li>
+            <li>Collapsed panel keeps active filters as removable chips</li>
+            <li>Drag &amp; drop keeps working while filtered</li>
+            <li>A toast explains when a new task is hidden by the current filters</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <button class="feature__media shot" type="button" data-shot="16-custom-status-board">
+          <img src="assets/screenshots/16-custom-status-board.png" alt="Board with a custom Blocked column" loading="lazy">
+        </button>
+        <div class="feature__text">
+          <span class="feature__num">05</span>
+          <h3>Your workflow, your columns</h3>
+          <p>Teams add, rename, recolour, reorder or delete statuses to match how they really work.</p>
+          <ul class="checks">
+            <li>Deleting a column asks where its tasks should go – no task is lost</li>
+            <li>Mark any status <em>finished</em> so its tasks are never overdue</li>
+            <li>Custom statuses flow into exports, templates and imports</li>
+          </ul>
+        </div>
+      </article>
+
+      <ul class="ux-grid">
+        <li class="ux-card reveal">
+          <span class="ux-card__icon" aria-hidden="true">⇄</span>
+          <h3>Two ways to move work</h3>
+          <p>Drag &amp; drop for mouse users, plus a status dropdown on every card for keyboard and touch.</p>
+        </li>
+        <li class="ux-card reveal">
+          <span class="ux-card__icon" aria-hidden="true">⌨</span>
+          <h3>Keyboard friendly</h3>
+          <p>Cards open with <kbd>Enter</kbd>, dialogs close with <kbd>Esc</kbd>, and focus rings are always visible.</p>
+        </li>
+        <li class="ux-card reveal">
+          <span class="ux-card__icon" aria-hidden="true">✓</span>
+          <h3>Clear feedback</h3>
+          <p>Toast notifications use <code>aria-live</code>, and a banner warns if the browser storage is full.</p>
+        </li>
+        <li class="ux-card reveal">
+          <span class="ux-card__icon" aria-hidden="true">⚡</span>
+          <h3>Fast first paint</h3>
+          <p>About 100 kB on first load; PDF and Excel code is fetched only when it's used.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ RESPONSIVE ============ -->
+    <section id="responsive" class="responsive">
+      <div class="container responsive__inner">
+        <header class="section__head reveal">
+          <p class="eyebrow">Responsive design</p>
+          <h2>Built for thumbs, not just shrunk</h2>
+          <p class="lead">On phones the board becomes a native-feeling app with one column at a time.</p>
+          <ul class="checks">
+            <li>Bottom tab bar within thumb reach, with live counts per column</li>
+            <li>Swipe with snap scrolling; the next column peeks in as a hint</li>
+            <li>Long-press (250 ms) to drag, so scrolling never grabs a card</li>
+            <li>Forms open as bottom sheets with pinned action buttons</li>
+            <li>40 px touch targets and 16 px inputs (no iOS zoom)</li>
+            <li>Tablets keep 2–3 columns with a compact toolbar</li>
+          </ul>
+        </header>
+
+        <div class="phones">
+          <button class="phone shot reveal" type="button" data-shot="12-mobile-board">
+            <img src="assets/screenshots/12-mobile-board.png" alt="Phone layout with bottom tab bar" loading="lazy">
+          </button>
+          <button class="phone shot reveal" type="button" data-shot="13-mobile-actions">
+            <img src="assets/screenshots/13-mobile-actions.png" alt="Phone layout with Import / Export menu open" loading="lazy">
+          </button>
+          <button class="phone shot reveal" type="button" data-shot="14-mobile-edit">
+            <img src="assets/screenshots/14-mobile-edit.png" alt="Phone layout with edit form as a bottom sheet" loading="lazy">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENGINEERING ============ -->
+    <section id="engineering" class="section container">
+      <header class="section__head reveal">
+        <p class="eyebrow">Engineering decisions</p>
+        <h2>Small app, production habits</h2>
+        <p class="lead">Choices that keep the app fast, safe and predictable.</p>
+      </header>
+
+      <div class="eng-grid">
+        <article class="eng-card reveal">
+          <h3>Single source of truth</h3>
+          <p>One immutable signal holds the board. Every change goes through <code>commit()</code>, which also persists it. Renaming or deleting a status updates its tasks in the same commit.</p>
+        </article>
+        <article class="eng-card reveal">
+          <h3>Lazy-loaded libraries</h3>
+          <p>jsPDF, ExcelJS and pdf.js are loaded with dynamic <code>import()</code> only on export or import, keeping the first load at ~374 kB raw / ~100 kB transferred.</p>
+        </article>
+        <article class="eng-card reveal">
+          <h3>Lossless PDF round-trip</h3>
+          <p>PDF exports embed the tasks as Base64 JSON in the document metadata; templates use named AcroForm fields such as <code>r01_title</code>.</p>
+        </article>
+        <article class="eng-card eng-card--sec reveal">
+          <h3>Defensive file import</h3>
+          <p>10 MB and 2,000-row limits, file type checked by magic bytes (<code>PK</code> / <code>%PDF</code>), pdf.js with eval and XFA disabled, and no <code>innerHTML</code> anywhere.</p>
+        </article>
+        <article class="eng-card reveal">
+          <h3>Filters are a view</h3>
+          <p>Filtered columns are a <code>computed</code> over the store. Drag &amp; drop maps visible positions back to the full order, so hidden tasks keep their place.</p>
+        </article>
+        <article class="eng-card reveal">
+          <h3>Backward-compatible data</h3>
+          <p>Older saves and files are migrated on load: a single assignee becomes a list, and boards without statuses get the default four.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta container reveal">
+      <div>
+        <h2>Try the board yourself</h2>
+        <p>Drag a card, add a status, export to Excel and import it back.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href="http://localhost:4200/" target="_blank" rel="noopener noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--light" href="https://github.com/dionsuganda/taskq" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>TaskQ · Angular 19 &amp; TypeScript · Portfolio case study</p>
+  </footer>
+
+  <!-- Screenshot viewer -->
+  <dialog class="lightbox" aria-label="Screenshot viewer">
+    <div class="lightbox__frame">
+      <button class="lightbox__close" type="button" aria-label="Close">✕</button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous screenshot">‹</button>
+      <figure>
+        <img class="lightbox__img" src="" alt="">
+        <figcaption>
+          <span class="lightbox__count"></span>
+          <strong class="lightbox__title"></strong>
+          <span class="lightbox__text"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next screenshot">›</button>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
